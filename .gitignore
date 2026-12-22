@@ -1,0 +1,21 @@
+# Credentials & local secrets
+*.env
+*creds*.txt
+wp-config.php
+
+# Temporary / download / build caches
+tmp_dl/
+tmp_extract/
+__pycache__/
+*.pyc
+*.log
+*.tmp
+~$*.docx
+docs/pdf_preview/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GiveWell Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css"></head><body>
+<canvas id="galaxy" aria-hidden="true"></canvas>
+<div id="pre"><div class="orbit"></div></div>
+<header>
+<a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="#CDB4DB"/><path d="M15 22s-7-4.4-7-9a4 4 0 017-2.5A4 4 0 0122 13c0 4.600-7 9-7 9z" fill="#FFAFCC"/></svg>GiveWell Tracker</a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#calculator">Calculator</a><a href="#tracker">Tracker</a><a href="#about">About</a></nav>
+</header>
+<main>
+<section id="home" class="view">
+<div class="hero"><h1>Know exactly what your giving does.</h1><p>Calculate fees, tax benefit and real-world impact before you donate, then keep every contribution in one tidy place.</p><a class="btn" href="#calculator">Start a donation</a> <a class="btn alt" href="#tracker">View tracker</a></div>
+<div class="grid" id="stats"></div>
+<h2 style="margin-top:2rem">Campaigns</h2><div class="grid" id="camps"><div class="card empty">Loading campaigns…</div></div>
+</section>
+
+<section id="calculator" class="view">
+<h2>Donation calculator</h2>
+<div class="two">
+<div class="card"><div id="f" novalidate>
+<label for="name">Your name</label><input id="name" autocomplete="name"><div class="err" id="e-name" aria-live="polite"></div>
+<label for="email">Email</label><input id="email" type="email" autocomplete="email"><div class="err" id="e-email" aria-live="polite"></div>
+<label for="camp">Campaign</label><select id="camp"></select>
+<label for="loc">Where should this gift go?</label><select id="loc"></select><div id="locWrap" style="display:none"><input id="locOther" placeholder="Type your city or village" aria-label="Other place" style="margin-top:.5rem"></div><div class="err" id="e-locOther" aria-live="polite"></div>
+<label for="amt">Amount per gift (₹)</label><input id="amt" type="number" min="1" max="1000000" value="1000"><div class="err" id="e-amt" aria-live="polite"></div>
+<div class="chips" id="chips"><button class="chip" data-v="500">₹500</button><button class="chip" data-v="1000">₹1,000</button><button class="chip" data-v="5000">₹5,000</button><button class="chip" data-v="10000">₹10,000</button></div>
+<div class="row"><div><label for="freq">Frequency</label><select id="freq"><option value="once">One-time</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></div>
+<div><label for="n">Number of gifts</label><input id="n" type="number" min="1" max="60" value="1"></div></div>
+<label for="pay">Payment method</label><select id="pay"><option>UPI</option><option>Debit / credit card</option><option>Net banking</option><option>Bank transfer</option></select>
+<label><input type="checkbox" id="cover" style="width:auto"> I will cover the processing fee</label>
+<label><input type="checkbox" id="anon" style="width:auto"> Give anonymously</label>
+<button class="btn" id="go" style="margin-top:1rem"><span class="sp"></span><span class="t">Donate and record</span></button>
+</div></div>
+<div class="card res" aria-live="polite"><h3>Your summary</h3><div id="out"></div><div class="impact" id="imp"></div>
+<p style="margin:.8rem 0 0;font-size:.85rem">Tax benefit is illustrative (for example India 80G) and not tax advice.</p></div>
+</div></section>
+
+<section id="tracker" class="view">
+<h2>Contribution tracker</h2>
+<div class="grid" id="kpi"></div>
+<div class="two" style="margin:1.2rem 0">
+<div class="card"><h3>Goal progress</h3><div id="prog"></div></div>
+<div class="card"><h3>Share by campaign</h3><div id="donut" style="text-align:center"></div></div></div>
+<div class="card"><div class="tool"><input id="q" placeholder="Search by name or place…" aria-label="Search"><select id="fc" aria-label="Filter campaign"></select>
+<button class="btn sm alt" id="xj">Export JSON</button><button class="btn sm alt" id="xc">Export CSV</button><button class="btn sm" id="rs">Reset sample data</button></div>
+<div class="tw"><table><thead><tr><th>Date</th><th>Donor</th><th>Campaign</th><th>Location</th><th>Plan</th><th>Total</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div id="none" class="empty" style="display:none">No contributions yet. Make your first donation in the calculator.</div></div>
+</section>
+
+<section id="about" class="view"><h2>Problem statement</h2>
+<div class="card"><p>Donors rarely see how fees, tax rules and repeat giving add up, and small NGOs often track gifts in scattered notes. This app gives a clear calculation before giving and a transparent record afterwards.</p>
+<h3>Technology map</h3>
+<p><b>JSON</b> holds campaigns, rates and sample gifts. <b>AJAX</b> (jQuery) loads that data with a loader and error handling. <b>JavaScript and DOM</b> power live maths, validation, filtering and SVG charts. <b>jQuery</b> handles events and animation. <b>localStorage</b> keeps records and <b>GitHub</b> hosts the source.</p>
+<h3>Limits</h3><p>Data lives in your browser only. Currency is INR, and a real payment gateway and server are future work.</p></div></section>
+</main>
+<div id="toast" role="status"></div>
+<div id="modal"><div class="card"><h3 id="mt"></h3><p id="mp"></p><button class="btn sm" id="my">Confirm</button> <button class="btn sm alt" id="mn">Cancel</button></div></div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/galaxy.js"></script>
+</body></html>

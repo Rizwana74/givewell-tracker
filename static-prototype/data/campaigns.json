@@ -1,0 +1,92 @@
+{
+  "fee": 0.025,
+  "taxRate": 0.15,
+  "campaigns": [
+    {
+      "id": "edu",
+      "name": "Books for Every Child",
+      "goal": 200000,
+      "rate": 300,
+      "unit": "school books",
+      "color": "#CDB4DB",
+      "desc": "Textbooks and kits for village classrooms."
+    },
+    {
+      "id": "food",
+      "name": "Meals for Orphanages",
+      "goal": 150000,
+      "rate": 50,
+      "unit": "hot meals",
+      "color": "#FFAFCC",
+      "desc": "Nutritious daily meals for children living in orphanages."
+    },
+    {
+      "id": "health",
+      "name": "Clinic on Wheels",
+      "goal": 250000,
+      "rate": 800,
+      "unit": "health check-ups",
+      "color": "#A2D2FF",
+      "desc": "Mobile clinics reaching remote hamlets."
+    },
+    {
+      "id": "green",
+      "name": "Plant a Grove",
+      "goal": 100000,
+      "rate": 100,
+      "unit": "saplings",
+      "color": "#CDEAC0",
+      "desc": "Native trees along dry riverbeds."
+    },
+    {
+      "id": "water",
+      "name": "Clean Water for Villages",
+      "goal": 180000,
+      "rate": 200,
+      "unit": "days of clean water for a family",
+      "color": "#B5EAD7",
+      "desc": "Borewells and filters for villages without safe water."
+    },
+    {
+      "id": "elder",
+      "name": "Care for Elders",
+      "goal": 160000,
+      "rate": 600,
+      "unit": "elder care kits",
+      "color": "#FFDAC1",
+      "desc": "Medicine, food and company for seniors living alone."
+    },
+    {
+      "id": "women",
+      "name": "Women Skills Training",
+      "goal": 220000,
+      "rate": 1500,
+      "unit": "training seats",
+      "color": "#E2C2FF",
+      "desc": "Tailoring and digital skills courses for women."
+    },
+    {
+      "id": "animal",
+      "name": "Animal Rescue",
+      "goal": 90000,
+      "rate": 400,
+      "unit": "rescue treatments",
+      "color": "#FDFFB6",
+      "desc": "Treatment and shelter for injured street animals."
+    }
+  ],
+  "locations": [
+    "Madurai",
+    "Chennai",
+    "Coimbatore",
+    "Tiruchirappalli",
+    "Salem",
+    "Tirunelveli",
+    "Thanjavur",
+    "Bengaluru",
+    "Hyderabad",
+    "Mumbai",
+    "Delhi",
+    "Kolkata"
+  ]
+}
