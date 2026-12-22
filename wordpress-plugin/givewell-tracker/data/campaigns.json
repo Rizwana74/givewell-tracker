@@ -1,0 +1,127 @@
+{
+  "fee": 0.025,
+  "taxRate": 0.15,
+  "defaultCurrency": "INR",
+  "currencies": {
+    "INR": {
+      "code": "INR",
+      "symbol": "₹",
+      "label": "INR (₹)",
+      "rate": 1,
+      "locale": "en-IN",
+      "decimals": 0
+    },
+    "USD": {
+      "code": "USD",
+      "symbol": "$",
+      "label": "USD ($)",
+      "rate": 0.012,
+      "locale": "en-US",
+      "decimals": 2
+    },
+    "EUR": {
+      "code": "EUR",
+      "symbol": "€",
+      "label": "EUR (€)",
+      "rate": 0.011,
+      "locale": "en-IE",
+      "decimals": 2
+    },
+    "GBP": {
+      "code": "GBP",
+      "symbol": "£",
+      "label": "GBP (£)",
+      "rate": 0.0095,
+      "locale": "en-GB",
+      "decimals": 2
+    }
+  },
+  "campaigns": [
+    {
+      "id": "edu",
+      "name": "Books for Every Child",
+      "goal": 200000,
+      "rate": 300,
+      "unit": "school books",
+      "color": "#CDB4DB",
+      "desc": "Textbooks and learning kits for rural and village classrooms."
+    },
+    {
+      "id": "food",
+      "name": "Meals for Orphanages",
+      "goal": 150000,
+      "rate": 50,
+      "unit": "hot meals",
+      "color": "#FFAFCC",
+      "desc": "Nutritious daily meals for children living in orphanages."
+    },
+    {
+      "id": "health",
+      "name": "Clinic on Wheels",
+      "goal": 250000,
+      "rate": 800,
+      "unit": "health check-ups",
+      "color": "#A2D2FF",
+      "desc": "Mobile medical clinics reaching remote hamlets and hill villages."
+    },
+    {
+      "id": "green",
+      "name": "Plant a Grove",
+      "goal": 100000,
+      "rate": 100,
+      "unit": "saplings",
+      "color": "#CDEAC0",
+      "desc": "Native shade and fruit trees planted along dry riverbeds."
+    },
+    {
+      "id": "water",
+      "name": "Clean Water for Villages",
+      "goal": 180000,
+      "rate": 200,
+      "unit": "days of clean water for a family",
+      "color": "#BDE0FE",
+      "desc": "Community borewells and filtration units for villages without safe water."
+    },
+    {
+      "id": "elder",
+      "name": "Care for Elders",
+      "goal": 160000,
+      "rate": 600,
+      "unit": "elder care kits",
+      "color": "#FFD6A5",
+      "desc": "Essential medicines, groceries and companionship for seniors living alone."
+    },
+    {
+      "id": "women",
+      "name": "Women Skills Training",
+      "goal": 220000,
+      "rate": 1500,
+      "unit": "training seats",
+      "color": "#FFC8DD",
+      "desc": "Tailoring, craft and digital literacy courses for women entrepreneurs."
+    },
+    {
+      "id": "animal",
+      "name": "Animal Rescue",
+      "goal": 90000,
+      "rate": 400,
+      "unit": "rescue treatments",
+      "color": "#E6D9F5",
+      "desc": "Emergency treatment, vaccination and shelter for injured street animals."
+    }
+  ],
+  "locations": [
+    "Madurai",
+    "Chennai",
+    "Coimbatore",
+    "Tiruchirappalli",
+    "Salem",
+    "Tirunelveli",
+    "Thanjavur",
+    "Bengaluru",
+    "Hyderabad",
+    "Mumbai",
+    "Delhi",
+    "Kolkata"
+  ]
+}
