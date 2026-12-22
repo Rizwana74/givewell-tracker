@@ -1,0 +1,555 @@
+{
+  "visitor_tests": [
+    {
+      "id": "T01",
+      "cat": "Calculator",
+      "desc": "One-time INR \u20b91,000 fee NOT covered",
+      "input": "amt=1000, once, cover=false",
+      "expected": "paid=1000, fee=25, net=975",
+      "actual": "paid=1000, fee=25, net=975",
+      "status": "pass"
+    },
+    {
+      "id": "T02",
+      "cat": "Calculator",
+      "desc": "One-time INR \u20b91,000 fee COVERED by donor",
+      "input": "amt=1000, once, cover=true",
+      "expected": "paid=1025, fee=25, net=1000",
+      "actual": "paid=1025, fee=25, net=1000",
+      "status": "pass"
+    },
+    {
+      "id": "T03",
+      "cat": "Calculator",
+      "desc": "Monthly \u20b95,000 \u00d7 12 to Books (fee NOT covered)",
+      "input": "amt=5000, monthly, n=12, cover=false, edu",
+      "expected": "paid=60000, fee=1500, net=58500, tax=8775, units=195",
+      "actual": "paid=60000, fee=1500, net=58500, tax=8775, units=195",
+      "status": "pass"
+    },
+    {
+      "id": "T04",
+      "cat": "Calculator",
+      "desc": "Monthly \u20b95,000 \u00d7 12 to Books (fee COVERED)",
+      "input": "amt=5000, monthly, n=12, cover=true, edu",
+      "expected": "paid=61500, fee=1500, net=60000, tax=9000, units=200",
+      "actual": "paid=61500, fee=1500, net=60000, tax=9000, units=200",
+      "status": "pass"
+    },
+    {
+      "id": "T05",
+      "cat": "Calculator",
+      "desc": "One-time ignores gift count > 1",
+      "input": "amt=2000, once, n=10",
+      "expected": "n=1, paid=2000",
+      "actual": "n=1, paid=2000",
+      "status": "pass"
+    },
+    {
+      "id": "T06",
+      "cat": "Calculator",
+      "desc": "Yearly equivalent equals 12\u00d7 single monthly payment",
+      "input": "amt=2500, monthly, n=6, cover=true",
+      "expected": "annual=30750",
+      "actual": "annual=30750",
+      "status": "pass"
+    },
+    {
+      "id": "T07",
+      "cat": "Calculator",
+      "desc": "Decimal amount calculation (\u20b91,234.50)",
+      "input": "amt=1234.50, once, cover=false",
+      "expected": "fee=30.86, net=1203.64",
+      "actual": "fee=30.86, net=1203.64",
+      "status": "pass"
+    },
+    {
+      "id": "T08",
+      "cat": "Calculator",
+      "desc": "Impact units floor rounding for Meals (\u20b950/meal)",
+      "input": "amt=100, once, cover=false, food",
+      "expected": "net=97.5, units=1",
+      "actual": "net=97.5, units=1",
+      "status": "pass"
+    },
+    {
+      "id": "T09",
+      "cat": "Validation",
+      "desc": "Reject empty amount",
+      "input": "amt=''",
+      "expected": "invalid (errors.amt)",
+      "actual": "error: Please enter a valid donation amount.",
+      "status": "pass"
+    },
+    {
+      "id": "T10",
+      "cat": "Validation",
+      "desc": "Reject negative amount",
+      "input": "amt=-500",
+      "expected": "invalid (errors.amt)",
+      "actual": "error: Amount must be between 1 and 10,00,000.",
+      "status": "pass"
+    },
+    {
+      "id": "T11",
+      "cat": "Validation",
+      "desc": "Reject zero amount",
+      "input": "amt=0",
+      "expected": "invalid (errors.amt)",
+      "actual": "error: Amount must be between 1 and 10,00,000.",
+      "status": "pass"
+    },
+    {
+      "id": "T12",
+      "cat": "Validation",
+      "desc": "Reject huge amount (> \u20b910,00,000)",
+      "input": "amt=1000001",
+      "expected": "invalid (errors.amt)",
+      "actual": "error: Amount must be between 1 and 10,00,000.",
+      "status": "pass"
+    },
+    {
+      "id": "T13",
+      "cat": "Validation",
+      "desc": "Accept valid decimal amount (\u20b9250.75)",
+      "input": "amt=250.75",
+      "expected": "valid",
+      "actual": "valid",
+      "status": "pass"
+    },
+    {
+      "id": "T14",
+      "cat": "Validation",
+      "desc": "Reject invalid email address",
+      "input": "email='not-an-email'",
+      "expected": "invalid (errors.email)",
+      "actual": "error: Enter a valid email address, like name@example.com.",
+      "status": "pass"
+    },
+    {
+      "id": "T15",
+      "cat": "Validation",
+      "desc": "Reject 'Other' location when custom field is empty",
+      "input": "loc='Other', locOther=''",
+      "expected": "invalid (errors.locOther)",
+      "actual": "error: Enter the city or village for this gift.",
+      "status": "pass"
+    },
+    {
+      "id": "T16",
+      "cat": "Validation",
+      "desc": "Anonymous donor bypasses name check, still validates email",
+      "input": "anon=true, name='', email='ok@example.com'",
+      "expected": "valid",
+      "actual": "valid",
+      "status": "pass"
+    },
+    {
+      "id": "T17",
+      "cat": "Currency",
+      "desc": "Convert INR 10,000 to USD (rate 0.012)",
+      "input": "INR 10000 -> USD",
+      "expected": "120.00",
+      "actual": "120.00",
+      "status": "pass"
+    },
+    {
+      "id": "T18",
+      "cat": "Currency",
+      "desc": "Convert INR 10,000 to EUR (rate 0.011)",
+      "input": "INR 10000 -> EUR",
+      "expected": "110.00",
+      "actual": "110.00",
+      "status": "pass"
+    },
+    {
+      "id": "T19",
+      "cat": "Currency",
+      "desc": "Convert GBP 95 back to INR (rate 0.0095)",
+      "input": "GBP 95 -> INR",
+      "expected": "10000.00",
+      "actual": "10000.00",
+      "status": "pass"
+    },
+    {
+      "id": "T20",
+      "cat": "Tracker",
+      "desc": "Filter by campaign = 'edu'",
+      "input": "camp='edu' on 7 sample rows",
+      "expected": "2 rows",
+      "actual": "2 rows",
+      "status": "pass"
+    },
+    {
+      "id": "T21",
+      "cat": "Tracker",
+      "desc": "Filter by location = 'Madurai'",
+      "input": "loc='Madurai' on 7 sample rows",
+      "expected": "3 rows",
+      "actual": "3 rows",
+      "status": "pass"
+    },
+    {
+      "id": "T22",
+      "cat": "Tracker",
+      "desc": "Filter by date range (2026-10-01 to 2026-11-30)",
+      "input": "from='2026-10-01', to='2026-11-30'",
+      "expected": "3 rows",
+      "actual": "3 rows",
+      "status": "pass"
+    },
+    {
+      "id": "T23",
+      "cat": "Tracker",
+      "desc": "Search filter by donor name ('karthik')",
+      "input": "q='karthik'",
+      "expected": "1 row (Karthik)",
+      "actual": "1 row (Karthik)",
+      "status": "pass"
+    },
+    {
+      "id": "T24",
+      "cat": "Tracker",
+      "desc": "Sort descending by total committed amount",
+      "input": "sort('total', 'desc')",
+      "expected": "first=Priya (12000), last=Arun (500)",
+      "actual": "first=Priya (12000), last=Arun (500)",
+      "status": "pass"
+    },
+    {
+      "id": "T25",
+      "cat": "Tracker",
+      "desc": "Pagination page 2 with page size 5",
+      "input": "7 rows, page=2, size=5",
+      "expected": "2 items, totalPages=2, range=6\u20137",
+      "actual": "2 items, totalPages=2, range=6\u20137",
+      "status": "pass"
+    },
+    {
+      "id": "T26",
+      "cat": "AJAX",
+      "desc": "AJAX gw_data loads JSON & strips donor emails",
+      "input": "GET admin-ajax.php?action=gw_data",
+      "expected": "cfg + donations[] with 0 email fields",
+      "actual": "13 rows, leaked emails=0",
+      "status": "pass"
+    },
+    {
+      "id": "T27",
+      "cat": "AJAX",
+      "desc": "AJAX gw_add rejects invalid nonce (CSRF guard)",
+      "input": "POST gw_add with nonce='bad_nonce'",
+      "expected": "HTTP 403 / rejected",
+      "actual": "HTTP 403 rejected",
+      "status": "pass"
+    },
+    {
+      "id": "T28",
+      "cat": "AJAX",
+      "desc": "AJAX gw_add validates server-side (rejects amt=-5)",
+      "input": "POST gw_add with amt=-5, valid nonce",
+      "expected": "success=false (HTTP 400)",
+      "actual": "HTTP 400 (Amount must be between \u20b91 and \u20b910,00,000.)",
+      "status": "pass"
+    },
+    {
+      "id": "T29",
+      "cat": "AJAX",
+      "desc": "Visitor permission check: gw_delete blocked",
+      "input": "POST gw_delete id=1 as visitor",
+      "expected": "rejected (HTTP 400/403)",
+      "actual": "HTTP 400 blocked",
+      "status": "pass"
+    },
+    {
+      "id": "T30",
+      "cat": "AJAX",
+      "desc": "Visitor permission check: gw_update blocked",
+      "input": "POST gw_update id=1 as visitor",
+      "expected": "rejected (HTTP 400/403)",
+      "actual": "HTTP 400 blocked",
+      "status": "pass"
+    }
+  ],
+  "admin_tests": [
+    {
+      "id": "T01",
+      "cat": "Calculator",
+      "desc": "One-time INR \u20b91,000 fee NOT covered",
+      "input": "amt=1000, once, cover=false",
+      "expected": "paid=1000, fee=25, net=975",
+      "actual": "paid=1000, fee=25, net=975",
+      "status": "pass"
+    },
+    {
+      "id": "T02",
+      "cat": "Calculator",
+      "desc": "One-time INR \u20b91,000 fee COVERED by donor",
+      "input": "amt=1000, once, cover=true",
+      "expected": "paid=1025, fee=25, net=1000",
+      "actual": "paid=1025, fee=25, net=1000",
+      "status": "pass"
+    },
+    {
+      "id": "T03",
+      "cat": "Calculator",
+      "desc": "Monthly \u20b95,000 \u00d7 12 to Books (fee NOT covered)",
+      "input": "amt=5000, monthly, n=12, cover=false, edu",
+      "expected": "paid=60000, fee=1500, net=58500, tax=8775, units=195",
+      "actual": "paid=60000, fee=1500, net=58500, tax=8775, units=195",
+      "status": "pass"
+    },
+    {
+      "id": "T04",
+      "cat": "Calculator",
+      "desc": "Monthly \u20b95,000 \u00d7 12 to Books (fee COVERED)",
+      "input": "amt=5000, monthly, n=12, cover=true, edu",
+      "expected": "paid=61500, fee=1500, net=60000, tax=9000, units=200",
+      "actual": "paid=61500, fee=1500, net=60000, tax=9000, units=200",
+      "status": "pass"
+    },
+    {
+      "id": "T05",
+      "cat": "Calculator",
+      "desc": "One-time ignores gift count > 1",
+      "input": "amt=2000, once, n=10",
+      "expected": "n=1, paid=2000",
+      "actual": "n=1, paid=2000",
+      "status": "pass"
+    },
+    {
+      "id": "T06",
+      "cat": "Calculator",
+      "desc": "Yearly equivalent equals 12\u00d7 single monthly payment",
+      "input": "amt=2500, monthly, n=6, cover=true",
+      "expected": "annual=30750",
+      "actual": "annual=30750",
+      "status": "pass"
+    },
+    {
+      "id": "T07",
+      "cat": "Calculator",
+      "desc": "Decimal amount calculation (\u20b91,234.50)",
+      "input": "amt=1234.50, once, cover=false",
+      "expected": "fee=30.86, net=1203.64",
+      "actual": "fee=30.86, net=1203.64",
+      "status": "pass"
+    },
+    {
+      "id": "T08",
+      "cat": "Calculator",
+      "desc": "Impact units floor rounding for Meals (\u20b950/meal)",
+      "input": "amt=100, once, cover=false, food",
+      "expected": "net=97.5, units=1",
+      "actual": "net=97.5, units=1",
+      "status": "pass"
+    },
+    {
+      "id": "T09",
+      "cat": "Validation",
+      "desc": "Reject empty amount",
+      "input": "amt=''",
+      "expected": "invalid (errors.amt)",
+      "actual": "error: Please enter a valid donation amount.",
+      "status": "pass"
+    },
+    {
+      "id": "T10",
+      "cat": "Validation",
+      "desc": "Reject negative amount",
+      "input": "amt=-500",
+      "expected": "invalid (errors.amt)",
+      "actual": "error: Amount must be between 1 and 10,00,000.",
+      "status": "pass"
+    },
+    {
+      "id": "T11",
+      "cat": "Validation",
+      "desc": "Reject zero amount",
+      "input": "amt=0",
+      "expected": "invalid (errors.amt)",
+      "actual": "error: Amount must be between 1 and 10,00,000.",
+      "status": "pass"
+    },
+    {
+      "id": "T12",
+      "cat": "Validation",
+      "desc": "Reject huge amount (> \u20b910,00,000)",
+      "input": "amt=1000001",
+      "expected": "invalid (errors.amt)",
+      "actual": "error: Amount must be between 1 and 10,00,000.",
+      "status": "pass"
+    },
+    {
+      "id": "T13",
+      "cat": "Validation",
+      "desc": "Accept valid decimal amount (\u20b9250.75)",
+      "input": "amt=250.75",
+      "expected": "valid",
+      "actual": "valid",
+      "status": "pass"
+    },
+    {
+      "id": "T14",
+      "cat": "Validation",
+      "desc": "Reject invalid email address",
+      "input": "email='not-an-email'",
+      "expected": "invalid (errors.email)",
+      "actual": "error: Enter a valid email address, like name@example.com.",
+      "status": "pass"
+    },
+    {
+      "id": "T15",
+      "cat": "Validation",
+      "desc": "Reject 'Other' location when custom field is empty",
+      "input": "loc='Other', locOther=''",
+      "expected": "invalid (errors.locOther)",
+      "actual": "error: Enter the city or village for this gift.",
+      "status": "pass"
+    },
+    {
+      "id": "T16",
+      "cat": "Validation",
+      "desc": "Anonymous donor bypasses name check, still validates email",
+      "input": "anon=true, name='', email='ok@example.com'",
+      "expected": "valid",
+      "actual": "valid",
+      "status": "pass"
+    },
+    {
+      "id": "T17",
+      "cat": "Currency",
+      "desc": "Convert INR 10,000 to USD (rate 0.012)",
+      "input": "INR 10000 -> USD",
+      "expected": "120.00",
+      "actual": "120.00",
+      "status": "pass"
+    },
+    {
+      "id": "T18",
+      "cat": "Currency",
+      "desc": "Convert INR 10,000 to EUR (rate 0.011)",
+      "input": "INR 10000 -> EUR",
+      "expected": "110.00",
+      "actual": "110.00",
+      "status": "pass"
+    },
+    {
+      "id": "T19",
+      "cat": "Currency",
+      "desc": "Convert GBP 95 back to INR (rate 0.0095)",
+      "input": "GBP 95 -> INR",
+      "expected": "10000.00",
+      "actual": "10000.00",
+      "status": "pass"
+    },
+    {
+      "id": "T20",
+      "cat": "Tracker",
+      "desc": "Filter by campaign = 'edu'",
+      "input": "camp='edu' on 7 sample rows",
+      "expected": "2 rows",
+      "actual": "2 rows",
+      "status": "pass"
+    },
+    {
+      "id": "T21",
+      "cat": "Tracker",
+      "desc": "Filter by location = 'Madurai'",
+      "input": "loc='Madurai' on 7 sample rows",
+      "expected": "3 rows",
+      "actual": "3 rows",
+      "status": "pass"
+    },
+    {
+      "id": "T22",
+      "cat": "Tracker",
+      "desc": "Filter by date range (2026-10-01 to 2026-11-30)",
+      "input": "from='2026-10-01', to='2026-11-30'",
+      "expected": "3 rows",
+      "actual": "3 rows",
+      "status": "pass"
+    },
+    {
+      "id": "T23",
+      "cat": "Tracker",
+      "desc": "Search filter by donor name ('karthik')",
+      "input": "q='karthik'",
+      "expected": "1 row (Karthik)",
+      "actual": "1 row (Karthik)",
+      "status": "pass"
+    },
+    {
+      "id": "T24",
+      "cat": "Tracker",
+      "desc": "Sort descending by total committed amount",
+      "input": "sort('total', 'desc')",
+      "expected": "first=Priya (12000), last=Arun (500)",
+      "actual": "first=Priya (12000), last=Arun (500)",
+      "status": "pass"
+    },
+    {
+      "id": "T25",
+      "cat": "Tracker",
+      "desc": "Pagination page 2 with page size 5",
+      "input": "7 rows, page=2, size=5",
+      "expected": "2 items, totalPages=2, range=6\u20137",
+      "actual": "2 items, totalPages=2, range=6\u20137",
+      "status": "pass"
+    },
+    {
+      "id": "T26",
+      "cat": "AJAX",
+      "desc": "AJAX gw_data loads JSON & strips donor emails",
+      "input": "GET admin-ajax.php?action=gw_data",
+      "expected": "cfg + donations[] with 0 email fields",
+      "actual": "12 rows, leaked emails=0",
+      "status": "pass"
+    },
+    {
+      "id": "T27",
+      "cat": "AJAX",
+      "desc": "AJAX gw_add rejects invalid nonce (CSRF guard)",
+      "input": "POST gw_add with nonce='bad_nonce'",
+      "expected": "HTTP 403 / rejected",
+      "actual": "HTTP 403 rejected",
+      "status": "pass"
+    },
+    {
+      "id": "T28",
+      "cat": "AJAX",
+      "desc": "AJAX gw_add validates server-side (rejects amt=-5)",
+      "input": "POST gw_add with amt=-5, valid nonce",
+      "expected": "success=false (HTTP 400)",
+      "actual": "HTTP 400 (Amount must be between \u20b91 and \u20b910,00,000.)",
+      "status": "pass"
+    },
+    {
+      "id": "T29",
+      "cat": "AJAX",
+      "desc": "Admin AJAX CRUD round-trip (add -> update -> delete)",
+      "input": "gw_add + gw_update + gw_delete",
+      "expected": "saved, updated & cleaned up",
+      "actual": "add=#14, upd=ok, del=ok",
+      "status": "pass"
+    },
+    {
+      "id": "T30",
+      "cat": "AJAX",
+      "desc": "Admin check: gw_get_admin returns email (admin-only)",
+      "input": "POST gw_get_admin id=first",
+      "expected": "email returned to admin",
+      "actual": "admin received email field for GW-0012",
+      "status": "pass"
+    }
+  ],
+  "admin_console_errors": [
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  ],
+  "checks": {
+    "edit_modal_email_loaded": true,
+    "edit_saved": true,
+    "undo_restore": false
+  }
+}
